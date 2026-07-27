@@ -1,0 +1,63 @@
+<div class="modal-backdrop">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="person-view-title">
+    <h2 class="modal-title" id="person-view-title">IT 01-3 : ดูข้อมูล</h2>
+
+    <div class="form-row">
+      <span class="form-label">ชื่อ - สกุล</span>
+      <div class="form-field">
+        <input
+          class="form-control"
+          type="text"
+          [value]="person().firstName"
+          disabled
+          aria-label="ชื่อ"
+        />
+        <input
+          class="form-control"
+          type="text"
+          [value]="person().lastName"
+          disabled
+          aria-label="สกุล"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <span class="form-label">วันเกิด</span>
+      <div class="form-field">
+        <input
+          class="form-control form-control--date"
+          type="date"
+          [value]="person().birthDate"
+          disabled
+          aria-label="วันเกิด"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <span class="form-label">อายุ</span>
+      <div class="form-field form-field--age">
+        <span class="age-value">{{ person().age }}</span>
+        <span>ปี</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <span class="form-label">ที่อยู่</span>
+      <div class="form-field">
+        <textarea
+          class="form-control form-control--address"
+          rows="4"
+          disabled
+          aria-label="ที่อยู่"
+          >{{ person().address }}</textarea
+        >
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button type="button" class="btn btn-danger" (click)="close()">ปิด</button>
+    </footer>
+  </div>
+</div>

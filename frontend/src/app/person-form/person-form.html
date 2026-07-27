@@ -1,0 +1,83 @@
+<div class="modal-backdrop">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="person-form-title">
+    <h2 class="modal-title" id="person-form-title">IT 01-2 : เพิ่มข้อมูล</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-row">
+        <label class="form-label" for="firstName">ชื่อ - สกุล</label>
+        <div class="form-field">
+          <input
+            id="firstName"
+            class="form-control"
+            [class.is-invalid]="isInvalid('firstName')"
+            type="text"
+            formControlName="firstName"
+            maxlength="100"
+            autocomplete="off"
+            placeholder="ชื่อ"
+          />
+          <input
+            id="lastName"
+            class="form-control"
+            [class.is-invalid]="isInvalid('lastName')"
+            type="text"
+            formControlName="lastName"
+            maxlength="100"
+            autocomplete="off"
+            placeholder="สกุล"
+            aria-label="สกุล"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="birthDate">วันเกิด</label>
+        <div class="form-field">
+          <input
+            id="birthDate"
+            class="form-control form-control--date"
+            [class.is-invalid]="isInvalid('birthDate')"
+            type="date"
+            formControlName="birthDate"
+            [max]="maxBirthDate"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <span class="form-label">อายุ</span>
+        <div class="form-field form-field--age">
+          <span class="age-value">{{ age() ?? '-' }}</span>
+          <span>ปี</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="address">ที่อยู่</label>
+        <div class="form-field">
+          <textarea
+            id="address"
+            class="form-control form-control--address"
+            [class.is-invalid]="isInvalid('address')"
+            formControlName="address"
+            maxlength="500"
+            rows="4"
+          ></textarea>
+        </div>
+      </div>
+
+      @if (showRequiredMessage()) {
+        <p class="form-error">กรุณากรอกข้อมูลให้ครบทุกช่อง</p>
+      }
+
+      <footer class="modal-footer">
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'กำลังบันทึก...' : 'บันทึก' }}
+        </button>
+        <button type="button" class="btn btn-danger" [disabled]="saving()" (click)="cancel()">
+          ยกเลิก
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<section class="page-card">
+  <header class="page-header">IT 01-1</header>
+
+  <div class="page-body">
+    <div class="toolbar">
+      <button type="button" class="btn btn-add" (click)="openAddForm()">ADD</button>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="status-message error">{{ errorMessage() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="status-message">กำลังโหลดข้อมูล...</p>
+    } @else {
+      <table class="person-table">
+        <thead>
+          <tr>
+            <th class="col-id">Id</th>
+            <th class="col-name">ชื่อ-สกุล</th>
+            <th class="col-address">ที่อยู่</th>
+            <th class="col-birth-date">วันเกิด</th>
+            <th class="col-age">อายุ</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (person of persons(); track person.id) {
+            <tr>
+              <td class="text-right">{{ person.id }}</td>
+              <td>{{ person.fullName }}</td>
+              <td>{{ person.address }}</td>
+              <td class="text-center">{{ displayDate(person.birthDate) }}</td>
+              <td class="text-center">{{ person.age }}</td>
+              <td class="text-center">
+                <button type="button" class="btn btn-view" (click)="openView(person)">View</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-row" colspan="6">ไม่มีข้อมูล</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>
+
+@if (addFormOpen()) {
+  <app-person-form
+    [saving]="saving()"
+    (saved)="savePerson($event)"
+    (cancelled)="closeAddForm()"
+  />
+}
+
+@if (viewedPerson(); as person) {
+  <app-person-view [person]="person" (closed)="closeView()" />
+}

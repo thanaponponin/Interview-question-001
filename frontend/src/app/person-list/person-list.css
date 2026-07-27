@@ -1,0 +1,73 @@
+.page-card {
+  max-width: 1000px;
+  margin: 28px auto;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+}
+
+.page-header {
+  padding: 8px 12px;
+  background: #00a651;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.page-body {
+  padding: 18px 26px 34px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.person-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.person-table th,
+.person-table td {
+  padding: 8px 10px;
+  border: 1px solid #2f5597;
+  vertical-align: middle;
+}
+
+.person-table th {
+  background: #29abe2;
+  color: #1a1a1a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.col-id {
+  width: 56px;
+}
+
+.col-birth-date {
+  width: 118px;
+}
+
+.col-age {
+  width: 66px;
+}
+
+.col-action {
+  width: 96px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.empty-row {
+  padding: 22px;
+  text-align: center;
+  color: #595959;
+}
